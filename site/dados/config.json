@@ -1,0 +1,76 @@
+{
+  "edicao": 2027,
+  "fuso": "America/Sao_Paulo",
+  "inicio": "2027-01-16T00:00:00-03:00",
+  "fim": "2027-12-31T23:59:59-03:00",
+  "inscricoes_ate": "2027-08-31T23:59:59-03:00",
+  "limites": {
+    "itens": 9,
+    "max_por_nivel": {
+      "facil": 3,
+      "medio": 4,
+      "dificil": null
+    },
+    "max_por_categoria": 3,
+    "min_categorias": 4
+  },
+  "pontos": {
+    "facil": 1,
+    "medio": 2,
+    "dificil": 5,
+    "linha": 3,
+    "cartela_cheia": 10
+  },
+  "sorteio": {
+    "facil": 3,
+    "medio": 3,
+    "dificil": 3
+  },
+  "itens_relacionados": {
+    "7": [
+      5
+    ],
+    "16": [
+      15
+    ],
+    "25": [
+      23
+    ],
+    "33": [
+      30
+    ],
+    "34": [
+      31
+    ],
+    "43": [
+      40,
+      38
+    ],
+    "40": [
+      38
+    ],
+    "44": [
+      42
+    ],
+    "49": [
+      48
+    ],
+    "52": [
+      49,
+      48
+    ],
+    "53": [
+      50
+    ],
+    "62": [
+      59
+    ],
+    "70": [
+      68
+    ]
+  },
+  "servidor": {
+    "nome": "Conversa de Box",
+    "convite": "https://discord.gg/rz4khgAtyw"
+  }
+}

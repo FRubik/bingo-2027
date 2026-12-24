@@ -1,0 +1,73 @@
+id;categoria;nivel;texto
+1;F1;facil;Bandeira vermelha num GP
+2;F1;facil;Vitória de quem largou em 5º ou pior
+3;F1;facil;Bortoleto pontua em 3 GPs
+4;F1;medio;Alguém vence pela 1ª vez na carreira
+5;F1;medio;Bortoleto ou Câmara no top 6
+6;F1;medio;Equipe troca de titular no meio do ano
+7;F1;dificil;Bortoleto ou Câmara no pódio
+8;F1;dificil;Vitória fora de Mercedes, McLaren, Ferrari e Red Bull
+9;F1;dificil;Mesmo piloto vence 5 GPs seguidos
+10;Indy;facil;Palou vence 3 corridas
+11;Indy;facil;Um europeu vence em Barcelona
+12;Indy;facil;Corrida termina em bandeira amarela
+13;Indy;medio;Dixon vence pela Arrow McLaren
+14;Indy;medio;Liderança da Indy 500 muda na última volta
+15;Indy;medio;Alguém vence pela 1ª vez na carreira
+16;Indy;dificil;Um estreante vence uma corrida
+17;Indy;dificil;Rosenqvist vence a Indy 500 de novo
+18;Indy;dificil;Vitória de quem largou em 20º ou pior
+19;NASCAR;facil;Acidente com 10 carros ou mais
+20;NASCAR;facil;Corrida decidida na prorrogação
+21;NASCAR;facil;Larson vence 3 corridas
+22;NASCAR;medio;Alguém vence pela 1ª vez na Cup
+23;NASCAR;medio;Chegada por menos de 0,050 s
+24;NASCAR;medio;Título decidido por 5 pontos ou menos
+25;NASCAR;dificil;Chegada por menos de 0,010 s
+26;NASCAR;dificil;Vencedor da Daytona 500 é campeão
+27;NASCAR;dificil;Vencedor desclassificado na inspeção
+28;Endurance;facil;Ferrari vence uma etapa do WEC
+29;Endurance;facil;Hypercar abandona Le Mans nas primeiras 6 h
+30;Endurance;facil;Nasr no pódio geral da IMSA
+31;Endurance;medio;Ford ou McLaren no pódio geral do WEC
+32;Endurance;medio;Top 2 de Le Mans separado por menos de 30 s
+33;Endurance;medio;Nasr vence uma etapa da IMSA
+34;Endurance;dificil;Ford ou McLaren vence Le Mans
+35;Endurance;dificil;Genesis ou Aston Martin vence no WEC
+36;Endurance;dificil;Pietro Fittipaldi vence no geral da IMSA
+37;MotoGP;facil;O líder cai
+38;MotoGP;facil;Moreira no top 5
+39;MotoGP;facil;Pódio com 3 marcas diferentes
+40;MotoGP;medio;Moreira no pódio
+41;MotoGP;medio;Corrida com troca de motos
+42;MotoGP;medio;Alguém vence pela 1ª vez na MotoGP
+43;MotoGP;dificil;Moreira vence
+44;MotoGP;dificil;Um estreante vence
+45;MotoGP;dificil;Mesmo piloto vence 5 seguidas
+46;Fórmula E;facil;Bandeira vermelha numa corrida
+47;Fórmula E;facil;Vitória de quem largou em 8º ou pior
+48;Fórmula E;facil;Drugovich no top 5
+49;Fórmula E;medio;Drugovich no pódio
+50;Fórmula E;medio;Enzo Fittipaldi no top 5
+51;Fórmula E;medio;Título decidido na última corrida
+52;Fórmula E;dificil;Drugovich vence
+53;Fórmula E;dificil;Enzo Fittipaldi no pódio
+54;Fórmula E;dificil;Opel vence no ano de estreia
+55;F2/F3;facil;Bandeira vermelha numa corrida
+56;F2/F3;facil;7 vencedores diferentes na F2
+57;F2/F3;facil;Título da F2 decidido na última etapa
+58;F2/F3;medio;Mesmo piloto vence as duas corridas da etapa
+59;F2/F3;medio;Clerot ou Gomez no pódio da F3
+60;F2/F3;medio;Campeão da F2 é estreante na categoria
+61;F2/F3;dificil;Piloto da F2 estreia num GP da F1
+62;F2/F3;dificil;Clerot ou Gomez vence uma corrida da F3
+63;F2/F3;dificil;Campeão da F2 confirmado como titular da F1 em 2028
+64;Stock Car;facil;Título decidido na última etapa
+65;Stock Car;facil;Safety car na primeira volta
+66;Stock Car;facil;8 vencedores diferentes no ano
+67;Stock Car;medio;Alguém vence pela 1ª vez na carreira
+68;Stock Car;medio;Mesmo piloto vence 2 corridas seguidas
+69;Stock Car;medio;Título decidido por 10 pontos ou menos
+70;Stock Car;dificil;Mesmo piloto vence 3 corridas seguidas
+71;Stock Car;dificil;Vencedor desclassificado
+72;Stock Car;dificil;Vitória de quem largou em último

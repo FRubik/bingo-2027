@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.ruff_cache/
+.pytest_cache/
+
+# tokens e IDs de cargo nunca vão para o repositório
+.env
+publico/
