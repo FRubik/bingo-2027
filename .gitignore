@@ -10,3 +10,6 @@ dist/
 # tokens e IDs de cargo nunca vão para o repositório
 .env
 publico/
+
+# anotações pessoais para tocar o bingo; a versão da staff está no README
+GUIA-BINGO.md
