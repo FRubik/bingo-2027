@@ -1,0 +1,68 @@
+# Bingo do Automobilismo 2027
+
+Bingo do servidor **[Conversa de Box](https://discord.gg/rz4khgAtyw)**, de automobilismo e sim racing. Cada pessoa monta uma cartela com 9 coisas que podem acontecer em 2027. Quando uma acontece, todas as cartelas que têm esse item pontuam.
+
+**Site: https://frubik.github.io/bingo-2027/**
+
+![Tela de montar cartela](assets/prints/montar.png)
+
+## Para jogar
+
+1. Monte a cartela no site e escreva seu apelido do Discord.
+2. Baixe a imagem e copie o código.
+3. Poste os dois no `#bingo-2027`.
+
+As inscrições vão até 31/08/2027. O jogo conta o que acontecer a partir de 16/01/2027, e cada cartela só pontua com o que acontecer depois do envio dela.
+
+## Para a staff
+
+Tudo é feito na aba [Actions](https://github.com/FRubik/bingo-2027/actions), pelo celular ou computador. É preciso ter conta no GitHub com permissão de escrita neste repositório. No celular, use o navegador.
+
+Faça **um pedido de cada vez** e espere terminar: com três ou mais ao mesmo tempo, o GitHub pode cancelar um deles.
+
+### Adicionar uma cartela
+
+1. Confira se o apelido da imagem é o de quem postou no Discord.
+2. Em **Actions**, abra **Adicionar cartela** e toque em **Run workflow**.
+3. Preencha o apelido, o código e a hora da mensagem no Discord, como `28/12/2026 20:15`.
+4. Se ficar verde, a cartela aparece no site em cerca de um minuto. Se ficar vermelho, abra a execução: o resumo diz o que está errado.
+
+### Marcar um item
+
+1. Veja o número do item em [`itens.csv`](site/dados/itens.csv).
+2. Em **Actions**, abra **Marcar item** e toque em **Run workflow**.
+3. Preencha o número, o status, quando aconteceu (horário de Brasília) e o link do resultado.
+
+| Status | Quando usar |
+|---|---|
+| `aconteceu` | Aconteceu. O link é obrigatório |
+| `suspenso` | Está a um passo de acontecer. Ninguém mais pode escolher |
+| `impossivel` | Não pode mais acontecer |
+| `aberto` | Voltou ao normal |
+
+Itens ligados são marcados juntos: se Moreira vence, o pódio e o top 5 também contam. O resumo mostra quais cartelas mudaram de pontos.
+
+### Corrigir um erro
+
+Nada é apagado. Rode **Marcar item** de novo com o status certo, o número do evento errado em **corrige** e uma explicação na nota. O número do evento aparece no resumo da execução e em [`eventos.json`](site/dados/eventos.json). A correção também desfaz os itens que foram marcados junto.
+
+## Para quem programa
+
+O site é HTML, CSS e JavaScript puros, sem dependências. As regras existem em JavaScript ([`motor.js`](site/js/motor.js)) e em Python ([`motor.py`](ferramentas/bingo/motor.py)), e os dois passam pelos mesmos [casos](testes/casos.json). Os números das regras ficam no [`config.json`](site/dados/config.json).
+
+```bash
+# ver o site
+python3 -m http.server 8000 -d site
+
+# linha de comando (precisa do uv)
+uv run --project ferramentas bingo --help
+uv run --project ferramentas bingo adicionar --apelido "Fulano" --codigo "BINGO27..." --enviada-em "28/12/2026 20:15"
+uv run --project ferramentas bingo ranking
+```
+
+### Testes
+
+```bash
+uv run --project ferramentas python -m unittest discover -s testes
+node --test testes/motor.test.mjs   # ou: deno test --allow-read testes/motor.test.mjs
+```

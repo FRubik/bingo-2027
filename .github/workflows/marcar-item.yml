@@ -1,0 +1,81 @@
+name: Marcar item
+
+on:
+  workflow_dispatch:
+    inputs:
+      item:
+        description: "Número do item (1 a 72)"
+        required: true
+        type: string
+      status:
+        description: "O que houve"
+        required: true
+        type: choice
+        options: [aconteceu, suspenso, impossivel, aberto]
+      ocorreu_em:
+        description: "Quando, em Brasília (14/03/2027 13:20). Vazio só em correção"
+        required: false
+        type: string
+      link:
+        description: "Link do resultado (obrigatório se aconteceu)"
+        required: false
+        type: string
+      nota:
+        description: "Nota (obrigatória em correção)"
+        required: false
+        type: string
+      corrige:
+        description: "Só para corrigir: número do evento errado"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  gravar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    # Uma gravação por vez.
+    concurrency:
+      group: dados
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: astral-sh/setup-uv@v6
+      - name: Marcar item
+        shell: bash
+        # Os campos chegam por variável de ambiente, nunca dentro do script.
+        env:
+          ITEM: ${{ inputs.item }}
+          STATUS: ${{ inputs.status }}
+          OCORREU_EM: ${{ inputs.ocorreu_em }}
+          LINK: ${{ inputs.link }}
+          NOTA: ${{ inputs.nota }}
+          CORRIGE: ${{ inputs.corrige }}
+        run: |
+          uv run --locked --project ferramentas bingo marcar "--item=$ITEM" "--status=$STATUS" \
+            "--ocorreu-em=$OCORREU_EM" "--link=$LINK" "--nota=$NOTA" "--corrige=$CORRIGE" \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Validar e gravar
+        env:
+          MENSAGEM: "Marca o item ${{ inputs.item }}: ${{ inputs.status }}"
+        run: |
+          uv run --locked --project ferramentas bingo validar
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/dados
+          git commit -m "$MENSAGEM"
+          git push origin HEAD:main
+
+  publicar:
+    needs: gravar
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/publicar.yml

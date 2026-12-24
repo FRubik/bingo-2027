@@ -1,0 +1,64 @@
+name: Adicionar cartela
+
+on:
+  workflow_dispatch:
+    inputs:
+      apelido:
+        description: "Apelido no Discord"
+        required: true
+        type: string
+      codigo:
+        description: "Código da cartela (BINGO27...)"
+        required: true
+        type: string
+      enviada_em:
+        description: "Hora da mensagem no Discord, em Brasília (28/12/2026 20:15)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  gravar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    # Uma gravação por vez.
+    concurrency:
+      group: dados
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: astral-sh/setup-uv@v6
+      - name: Adicionar cartela
+        shell: bash
+        # Os campos chegam por variável de ambiente, nunca dentro do script.
+        env:
+          APELIDO: ${{ inputs.apelido }}
+          CODIGO: ${{ inputs.codigo }}
+          ENVIADA_EM: ${{ inputs.enviada_em }}
+        run: |
+          uv run --locked --project ferramentas bingo adicionar "--apelido=$APELIDO" \
+            "--codigo=$CODIGO" "--enviada-em=$ENVIADA_EM" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Validar e gravar
+        env:
+          MENSAGEM: "Adiciona a cartela de ${{ inputs.apelido }}"
+        run: |
+          uv run --locked --project ferramentas bingo validar
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/dados
+          git commit -m "$MENSAGEM"
+          git push origin HEAD:main
+
+  publicar:
+    needs: gravar
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/publicar.yml

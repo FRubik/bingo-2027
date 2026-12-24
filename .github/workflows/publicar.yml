@@ -1,0 +1,46 @@
+name: Publicar
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  # As ações da staff chamam esta: commit feito com GITHUB_TOKEN não dispara push.
+  workflow_call:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacao.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: astral-sh/setup-uv@v6
+      - name: Testes do motor em JavaScript
+        run: node --test testes/motor.test.mjs
+      - name: Testes em Python
+        run: uv run --locked --project ferramentas python -m unittest discover -s testes
+      - name: Validar os dados
+        run: uv run --locked --project ferramentas bingo validar
+      - name: Montar o site
+        run: ferramentas/montar_publicacao.sh publico "$(git rev-parse --short HEAD)"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: publico
+      - id: publicacao
+        uses: actions/deploy-pages@v4
