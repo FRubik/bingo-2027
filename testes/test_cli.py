@@ -45,14 +45,14 @@ class TestCli(unittest.TestCase):
         return json.loads((self.dados / nome).read_text(encoding="utf-8"))
 
     def adicionar(self, apelido="João Veloz", codigo=CODIGO, em="28/12/2026 20:15"):
-        return self.rodar("adicionar", "--apelido", apelido, "--codigo", codigo, "--enviada-em", em)
+        return self.rodar("adicionar", "--mensagem", f"{apelido} | {codigo}", "--enviada-em", em)
 
     def marcar(self, item, status="aconteceu", em="14/03/2027 13:20", link=LINK, *outros):
         base = ["marcar", "--item", str(item), "--status", status, "--ocorreu-em", em, "--link", link]
         return self.rodar(*base, *outros)
 
     def test_adicionar(self):
-        codigo, saida = self.adicionar(codigo=f"minha cartela: {CODIGO.lower()}")
+        codigo, saida = self.adicionar(codigo=f"{CODIGO.lower()} boa sorte!")
         self.assertEqual(codigo, 0, saida)
         cartela = self.ler("cartelas.json")[0]
         self.assertEqual(cartela["id"], "joao-veloz")
@@ -67,6 +67,14 @@ class TestCli(unittest.TestCase):
         for trecho in ("Já existe", "Código inválido", "Data inválida"):
             self.assertIn(trecho, saida)
         self.assertEqual(len(self.ler("cartelas.json")), 1)
+
+    def test_adicionar_sem_apelido_na_mensagem(self):
+        base = ["adicionar", "--mensagem", CODIGO, "--enviada-em", "28/12/2026 20:15"]
+        codigo, saida = self.rodar(*base)
+        self.assertEqual(codigo, 1)
+        self.assertIn("sem o apelido", saida)
+        self.assertEqual(self.rodar(*base, "--apelido", "Outro Nome")[0], 0)
+        self.assertEqual(self.ler("cartelas.json")[0]["apelido"], "Outro Nome")
 
     def test_adicionar_com_item_que_ja_aconteceu(self):
         self.marcar(37)

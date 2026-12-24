@@ -16,6 +16,10 @@ const verificar = {
     assert.deepEqual(motor.lerCodigo(c.texto, config), c.itens);
     if (c.itens) assert.ok(c.texto.toUpperCase().includes(motor.gerarCodigo(c.itens, config)));
   },
+  mensagem: (c) => {
+    assert.deepEqual(motor.lerCodigo(c.texto, config), c.itens);
+    if (c.do_site) assert.equal(motor.montarMensagem(c.apelido, c.itens, config), c.texto);
+  },
   envio: (c) => assert.deepEqual(codigos(motor.validarEnvio(c.itens, c.enviada_em, itens, c.eventos, config)), c.erros),
   pontos: (c) => {
     const r = motor.pontuar(c.cartela, itens, c.eventos, config);

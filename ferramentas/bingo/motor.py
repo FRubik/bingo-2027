@@ -157,6 +157,15 @@ def ler_codigo(texto, config):
     return ids if _verificador(ids) == achado[2] else None
 
 
+def ler_apelido(texto, config):
+    """Apelido de uma mensagem “Apelido | BINGO27...”. Vazio se vier só o código."""
+    achado = re.search(rf"{_prefixo(config)}\.", texto, re.IGNORECASE)
+    if not achado:
+        return ""
+    linha = texto[: achado.start()].split("\n")[-1]
+    return " ".join(linha.strip().removesuffix("|").split())
+
+
 def pontuar(cartela, itens, eventos, config):
     valor = config["pontos"]
     nivel = {i["id"]: i["nivel"] for i in itens}

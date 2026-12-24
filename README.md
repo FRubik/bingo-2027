@@ -22,9 +22,9 @@ Faça **um pedido de cada vez** e espere terminar: com três ou mais ao mesmo te
 
 ### Adicionar uma cartela
 
-1. Confira se o apelido da imagem é o de quem postou no Discord.
+1. Copie a mensagem do Discord, que vem assim: `Fulano | BINGO27.3-13-…08`. Confira se o apelido é o de quem postou.
 2. Em **Actions**, abra **Adicionar cartela** e toque em **Run workflow**.
-3. Preencha o apelido, o código e a hora da mensagem no Discord, como `28/12/2026 20:15`.
+3. Cole a mensagem inteira e preencha a hora em que ela foi postada, como `28/12/2026 20:15`. O apelido é separado sozinho; o campo dele só serve para corrigir.
 4. Se ficar verde, a cartela aparece no site em cerca de um minuto. Se ficar vermelho, abra a execução: o resumo diz o que está errado.
 
 ### Marcar um item
@@ -56,7 +56,7 @@ python3 -m http.server 8000 -d site
 
 # linha de comando (precisa do uv)
 uv run --project ferramentas bingo --help
-uv run --project ferramentas bingo adicionar --apelido "Fulano" --codigo "BINGO27..." --enviada-em "28/12/2026 20:15"
+uv run --project ferramentas bingo adicionar --mensagem "Fulano | BINGO27..." --enviada-em "28/12/2026 20:15"
 uv run --project ferramentas bingo ranking
 ```
 

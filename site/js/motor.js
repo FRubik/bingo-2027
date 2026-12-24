@@ -127,6 +127,9 @@ const prefixo = (config) => `BINGO${String(config.edicao).slice(-2)}`;
 
 export const gerarCodigo = (ids, config) => `${prefixo(config)}.${ids.join("-")}.${verificador(ids)}`;
 
+// O que a pessoa posta no Discord. Fica numa linha só porque o formulário do GitHub não aceita quebra.
+export const montarMensagem = (apelido, ids, config) => `${apelido} | ${gerarCodigo(ids, config)}`;
+
 // Devolve os 9 ids, ou null se não houver código válido no texto.
 export function lerCodigo(texto, config) {
   const n = config.limites.itens - 1;

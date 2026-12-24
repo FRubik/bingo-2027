@@ -38,6 +38,11 @@ class TestMotor(unittest.TestCase):
             if c["itens"]:
                 self.assertIn(motor.gerar_codigo(c["itens"], CONFIG), c["texto"].upper())
 
+    def test_mensagem(self):
+        for c in self.cada("mensagem"):
+            self.assertEqual(motor.ler_apelido(c["texto"], CONFIG), c["apelido"])
+            self.assertEqual(motor.ler_codigo(c["texto"], CONFIG), c["itens"])
+
     def test_envio(self):
         for c in self.cada("envio"):
             erros = motor.validar_envio(c["itens"], c["enviada_em"], ITENS, c["eventos"], CONFIG)
