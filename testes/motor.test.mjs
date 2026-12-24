@@ -28,6 +28,7 @@ const verificar = {
   ranking: (c) => {
     const lista = motor.ranking(c.cartelas, itens, c.eventos, config);
     assert.deepEqual(lista.map((r) => [r.cartela.id, r.posicao]), c.ordem);
+    if (c.pontos) assert.deepEqual(Object.fromEntries(lista.map((r) => [r.cartela.id, r.pontos])), c.pontos);
   },
   relacionados: (c) => assert.deepEqual(motor.itensRelacionados(c.item, c.eventos, config), c.marcar),
   status: (c) => {
@@ -50,10 +51,10 @@ test("completar sempre gera cartela válida e mantém os escolhidos", () => {
 });
 
 test("pontos máximos com 9 difíceis", () => {
-  assert.equal(motor.pontosMaximos([7, 8, 16, 17, 25, 26, 34, 35, 43], itens, config), 79);
+  assert.equal(motor.pontosMaximos([7, 8, 16, 17, 25, 26, 34, 35, 43], itens, config), 89);
 });
 
-test("recorde é o de 9 difíceis", () => assert.equal(motor.recorde(config), 79));
+test("recorde é o de 9 difíceis", () => assert.equal(motor.recorde(config), 89));
 
 test("mensagens de bloqueio explicam a regra", () => {
   const mensagem = (id, ids) => motor.motivoBloqueio(itens[id - 1], ids, itens, [], config)?.mensagem;

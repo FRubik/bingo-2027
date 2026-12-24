@@ -139,6 +139,7 @@ export function lerCodigo(texto, config) {
   return verificador(ids) === achado[2] ? ids : null;
 }
 
+// Pontos de uma cartela sozinha. O bônus da primeira cheia depende das outras e entra no ranking.
 export function pontuar(cartela, itens, eventos, config) {
   const { pontos: valor } = config;
   const porId = new Map(itens.map((i) => [i.id, i]));
@@ -159,6 +160,7 @@ export function pontuar(cartela, itens, eventos, config) {
     pontosItens, pontosLinhas, pontosCheia,
     marcas, marcados, linhas, cheia,
     dificeis: cartela.itens.filter((id, p) => marcas[p] && porId.get(id).nivel === "dificil").length,
+    completouEm: cheia ? Math.max(...marcas.map((e) => ms(e.ocorreu_em))) : null,
     primeiraLinha: horas.length ? Math.min(...horas) : null,
   };
 }
@@ -168,7 +170,7 @@ export function pontosDosItens(ids, itens, config) {
   return ids.reduce((s, id) => s + config.pontos[porId.get(id).nivel], 0);
 }
 
-export const bonusMaximo = ({ pontos }) => LINHAS.length * pontos.linha + pontos.cartela_cheia;
+export const bonusMaximo = ({ pontos }) => LINHAS.length * pontos.linha + pontos.cartela_cheia + pontos.primeira_cheia;
 
 export const pontosMaximos = (ids, itens, config) => pontosDosItens(ids, itens, config) + bonusMaximo(config);
 
@@ -192,7 +194,15 @@ function comparar(a, b) {
 }
 
 export function ranking(cartelas, itens, eventos, config) {
-  const lista = cartelas.map((cartela) => ({ cartela, ...pontuar(cartela, itens, eventos, config) })).sort(comparar);
+  const lista = cartelas.map((cartela) => ({ cartela, ...pontuar(cartela, itens, eventos, config) }));
+  // Bingo: quem completa a cartela antes de todos ganha um bônus. No mesmo momento, todos ganham.
+  const primeira = Math.min(...lista.filter((r) => r.cheia).map((r) => r.completouEm));
+  for (const r of lista) {
+    r.primeiraCheia = r.cheia && r.completouEm === primeira;
+    r.pontosPrimeira = r.primeiraCheia ? config.pontos.primeira_cheia : 0;
+    r.pontos += r.pontosPrimeira;
+  }
+  lista.sort(comparar);
   lista.forEach((r, i) => {
     r.posicao = i > 0 && comparar(lista[i - 1], r) === 0 ? lista[i - 1].posicao : i + 1;
   });

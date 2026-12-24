@@ -20,7 +20,8 @@
    "medio": 2,
    "dificil": 5,
    "linha": 3,
-   "cartela_cheia": 10
+   "cartela_cheia": 10,
+   "primeira_cheia": 10
   },
   "sorteio": {
    "facil": 3,
@@ -2107,6 +2108,633 @@
    "cartelas": [],
    "eventos": [],
    "ordem": []
+  },
+  {
+   "nome": "primeira cartela cheia ganha bônus, mas uma mais difícil ainda passa",
+   "cartelas": [
+    {
+     "id": "a",
+     "apelido": "a",
+     "itens": [
+      1,
+      10,
+      19,
+      4,
+      13,
+      22,
+      31,
+      34,
+      43
+     ],
+     "enviada_em": "2026-12-28T20:00:00-03:00",
+     "aprovada_em": "2026-12-28T20:00:00-03:00"
+    },
+    {
+     "id": "b",
+     "apelido": "b",
+     "itens": [
+      7,
+      8,
+      16,
+      17,
+      25,
+      26,
+      34,
+      35,
+      43
+     ],
+     "enviada_em": "2026-12-28T20:00:00-03:00",
+     "aprovada_em": "2026-12-28T20:00:00-03:00"
+    }
+   ],
+   "eventos": [
+    {
+     "id": 1,
+     "item": 1,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-01T12:00:00-03:00",
+     "registrado_em": "2027-03-01T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 2,
+     "item": 10,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-02T12:00:00-03:00",
+     "registrado_em": "2027-03-02T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 3,
+     "item": 19,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-03T12:00:00-03:00",
+     "registrado_em": "2027-03-03T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 4,
+     "item": 4,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-04T12:00:00-03:00",
+     "registrado_em": "2027-03-04T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 5,
+     "item": 13,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-05T12:00:00-03:00",
+     "registrado_em": "2027-03-05T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 6,
+     "item": 22,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-06T12:00:00-03:00",
+     "registrado_em": "2027-03-06T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 7,
+     "item": 31,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-07T12:00:00-03:00",
+     "registrado_em": "2027-03-07T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 8,
+     "item": 34,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-08T12:00:00-03:00",
+     "registrado_em": "2027-03-08T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 9,
+     "item": 43,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-09T12:00:00-03:00",
+     "registrado_em": "2027-03-09T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 10,
+     "item": 7,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-10T12:00:00-03:00",
+     "registrado_em": "2027-03-10T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 11,
+     "item": 8,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-11T12:00:00-03:00",
+     "registrado_em": "2027-03-11T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 12,
+     "item": 16,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-12T12:00:00-03:00",
+     "registrado_em": "2027-03-12T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 13,
+     "item": 17,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-13T12:00:00-03:00",
+     "registrado_em": "2027-03-13T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 14,
+     "item": 25,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-14T12:00:00-03:00",
+     "registrado_em": "2027-03-14T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 15,
+     "item": 26,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-15T12:00:00-03:00",
+     "registrado_em": "2027-03-15T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 16,
+     "item": 35,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-16T12:00:00-03:00",
+     "registrado_em": "2027-03-16T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    }
+   ],
+   "ordem": [
+    [
+     "b",
+     1
+    ],
+    [
+     "a",
+     2
+    ]
+   ],
+   "pontos": {
+    "a": 65,
+    "b": 79
+   }
+  },
+  {
+   "nome": "completaram no mesmo momento: as duas ganham",
+   "cartelas": [
+    {
+     "id": "a",
+     "apelido": "a",
+     "itens": [
+      7,
+      8,
+      16,
+      17,
+      25,
+      26,
+      34,
+      35,
+      43
+     ],
+     "enviada_em": "2026-12-28T20:00:00-03:00",
+     "aprovada_em": "2026-12-28T20:00:00-03:00"
+    },
+    {
+     "id": "b",
+     "apelido": "b",
+     "itens": [
+      43,
+      35,
+      34,
+      26,
+      25,
+      17,
+      16,
+      8,
+      7
+     ],
+     "enviada_em": "2026-12-28T20:00:00-03:00",
+     "aprovada_em": "2026-12-28T20:00:00-03:00"
+    }
+   ],
+   "eventos": [
+    {
+     "id": 1,
+     "item": 7,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-01T12:00:00-03:00",
+     "registrado_em": "2027-03-01T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 2,
+     "item": 8,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-02T12:00:00-03:00",
+     "registrado_em": "2027-03-02T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 3,
+     "item": 16,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-03T12:00:00-03:00",
+     "registrado_em": "2027-03-03T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 4,
+     "item": 17,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-04T12:00:00-03:00",
+     "registrado_em": "2027-03-04T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 5,
+     "item": 25,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-05T12:00:00-03:00",
+     "registrado_em": "2027-03-05T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 6,
+     "item": 26,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-06T12:00:00-03:00",
+     "registrado_em": "2027-03-06T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 7,
+     "item": 34,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-07T12:00:00-03:00",
+     "registrado_em": "2027-03-07T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 8,
+     "item": 35,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-08T12:00:00-03:00",
+     "registrado_em": "2027-03-08T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 9,
+     "item": 43,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-09T12:00:00-03:00",
+     "registrado_em": "2027-03-09T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    }
+   ],
+   "ordem": [
+    [
+     "a",
+     1
+    ],
+    [
+     "b",
+     1
+    ]
+   ],
+   "pontos": {
+    "a": 89,
+    "b": 89
+   }
+  },
+  {
+   "nome": "correção passa o bônus para a próxima",
+   "cartelas": [
+    {
+     "id": "a",
+     "apelido": "a",
+     "itens": [
+      1,
+      10,
+      19,
+      4,
+      13,
+      22,
+      31,
+      34,
+      43
+     ],
+     "enviada_em": "2026-12-28T20:00:00-03:00",
+     "aprovada_em": "2026-12-28T20:00:00-03:00"
+    },
+    {
+     "id": "b",
+     "apelido": "b",
+     "itens": [
+      7,
+      8,
+      16,
+      17,
+      25,
+      26,
+      34,
+      35,
+      43
+     ],
+     "enviada_em": "2026-12-28T20:00:00-03:00",
+     "aprovada_em": "2026-12-28T20:00:00-03:00"
+    }
+   ],
+   "eventos": [
+    {
+     "id": 1,
+     "item": 1,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-01T12:00:00-03:00",
+     "registrado_em": "2027-03-01T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 2,
+     "item": 10,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-02T12:00:00-03:00",
+     "registrado_em": "2027-03-02T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 3,
+     "item": 19,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-03T12:00:00-03:00",
+     "registrado_em": "2027-03-03T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 4,
+     "item": 4,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-04T12:00:00-03:00",
+     "registrado_em": "2027-03-04T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 5,
+     "item": 13,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-05T12:00:00-03:00",
+     "registrado_em": "2027-03-05T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 6,
+     "item": 22,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-06T12:00:00-03:00",
+     "registrado_em": "2027-03-06T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 7,
+     "item": 31,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-07T12:00:00-03:00",
+     "registrado_em": "2027-03-07T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 8,
+     "item": 34,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-08T12:00:00-03:00",
+     "registrado_em": "2027-03-08T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 9,
+     "item": 43,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-09T12:00:00-03:00",
+     "registrado_em": "2027-03-09T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 10,
+     "item": 7,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-10T12:00:00-03:00",
+     "registrado_em": "2027-03-10T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 11,
+     "item": 8,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-11T12:00:00-03:00",
+     "registrado_em": "2027-03-11T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 12,
+     "item": 16,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-12T12:00:00-03:00",
+     "registrado_em": "2027-03-12T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 13,
+     "item": 17,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-13T12:00:00-03:00",
+     "registrado_em": "2027-03-13T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 14,
+     "item": 25,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-14T12:00:00-03:00",
+     "registrado_em": "2027-03-14T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 15,
+     "item": 26,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-15T12:00:00-03:00",
+     "registrado_em": "2027-03-15T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 16,
+     "item": 35,
+     "status": "aconteceu",
+     "ocorreu_em": "2027-03-16T12:00:00-03:00",
+     "registrado_em": "2027-03-16T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": null,
+     "origem": null
+    },
+    {
+     "id": 17,
+     "item": 1,
+     "status": "aberto",
+     "ocorreu_em": "2027-03-20T12:00:00-03:00",
+     "registrado_em": "2027-03-20T12:00:00-03:00",
+     "link": "https://exemplo.com",
+     "nota": "",
+     "corrige": 1,
+     "origem": null
+    }
+   ],
+   "ordem": [
+    [
+     "b",
+     1
+    ],
+    [
+     "a",
+     2
+    ]
+   ],
+   "pontos": {
+    "a": 35,
+    "b": 89
+   }
   }
  ],
  "relacionados": [

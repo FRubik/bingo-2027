@@ -12,7 +12,8 @@ export function ranking({ config, itens, cartelas, eventos }) {
   const th = (t, c) => el("th", { class: c, scope: "col" }, t);
   const linhas = calcular(cartelas, itens, eventos, config).map((r) => el("tr", {},
     falta <= 0 && el("td", {}, `${r.posicao}º`),
-    el("td", {}, el("a", { href: `#/cartela/${encodeURIComponent(r.cartela.id)}` }, r.cartela.apelido)),
+    el("td", {}, el("a", { href: `#/cartela/${encodeURIComponent(r.cartela.id)}` }, r.cartela.apelido),
+      r.primeiraCheia && el("span", { class: "bingo", title: "Primeira cartela completa" }, "BINGO!")),
     falta <= 0 && [el("td", { class: "num pts" }, String(r.pontos)), el("td", { class: "num" }, String(r.marcados)),
       el("td", { class: "num" }, String(r.linhas.length))],
     el("td", { class: falta <= 0 ? "num extra" : "num" }, dataCurta(r.cartela.enviada_em, config.fuso))));

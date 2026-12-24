@@ -59,6 +59,8 @@ class TestMotor(unittest.TestCase):
         for c in self.cada("ranking"):
             lista = motor.ranking(c["cartelas"], ITENS, c["eventos"], CONFIG)
             self.assertEqual([[r["cartela"]["id"], r["posicao"]] for r in lista], c["ordem"])
+            if "pontos" in c:
+                self.assertEqual({r["cartela"]["id"]: r["pontos"] for r in lista}, c["pontos"])
 
     def test_relacionados(self):
         for c in self.cada("relacionados"):
