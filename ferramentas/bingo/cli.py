@@ -130,11 +130,14 @@ def _link_ok(link):
     return bool(re.fullmatch(r"https?://\S+", link or ""))
 
 
-def adicionar(d, apelido, codigo, enviada_em):
-    apelido = " ".join(apelido.split())
+def adicionar(d, mensagem, enviada_em, apelido=""):
+    """A mensagem é “Apelido | BINGO27...”. O `apelido` só serve para trocar o que veio nela."""
+    apelido = " ".join(apelido.split()) or motor.ler_apelido(mensagem, d.config)
     erros = []
     id_ = criar_id(apelido)
-    if not id_:
+    if not apelido:
+        erros.append("A mensagem veio sem o apelido. Preencha o campo do apelido.")
+    elif not id_:
         erros.append("O apelido precisa ter pelo menos uma letra ou número comum.")
     elif any(c["id"] == id_ for c in d.cartelas):
         erros.append(f"Já existe uma cartela de “{id_}”. É uma por pessoa, e depois de aprovada não troca.")
@@ -145,7 +148,7 @@ def adicionar(d, apelido, codigo, enviada_em):
             erros.append("A hora do envio está no futuro.")
     except Recusado as e:
         erros += e.motivos
-    ids = motor.ler_codigo(codigo, d.config)
+    ids = motor.ler_codigo(mensagem, d.config)
     if ids is None:
         erros.append("Código inválido ou incompleto. Copie de novo da mensagem.")
     elif enviada:
@@ -245,7 +248,7 @@ def cmd_validar(d, args):
 
 
 def cmd_adicionar(d, args):
-    c = adicionar(d, args.apelido, args.codigo, args.enviada_em)
+    c = adicionar(d, args.mensagem, args.enviada_em, args.apelido)
     print(f"Cartela de {c['apelido']} adicionada, enviada em {d.mostrar(c['enviada_em'])}:")
     for item in c["itens"]:
         print(f"- {d.nome(item)}")
@@ -285,8 +288,8 @@ def main(argv=None):
     s.set_defaults(funcao=cmd_validar)
 
     s = sub.add_parser("adicionar", help="adiciona uma cartela")
-    s.add_argument("--apelido", required=True)
-    s.add_argument("--codigo", required=True)
+    s.add_argument("--mensagem", required=True, help="a mensagem do Discord: Apelido | BINGO27...")
+    s.add_argument("--apelido", default="", help="só se a mensagem vier sem o apelido ou com ele errado")
     s.add_argument("--enviada-em", required=True, help="hora da mensagem no Discord: 10/02/2027 20:15")
     s.set_defaults(funcao=cmd_adicionar)
 

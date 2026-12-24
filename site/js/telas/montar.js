@@ -1,6 +1,6 @@
 import { gerarImagem } from "../imagem.js";
 import {
-  bonusMaximo, completar, eventoVigente, gerarCodigo, lerCodigo, motivoBloqueio, pontosDosItens, pontosMaximos, recorde, validarMontagem,
+  bonusMaximo, completar, eventoVigente, lerCodigo, montarMensagem, motivoBloqueio, pontosDosItens, pontosMaximos, recorde, validarMontagem,
 } from "../motor.js";
 import { avisar, dataCurta, el, plural, selo, semAcento } from "../util.js";
 
@@ -74,11 +74,16 @@ export function montar(dados) {
   try { apelido.value = localStorage.getItem(CHAVE_APELIDO) ?? ""; } catch { /* sem armazenamento */ }
   apelido.addEventListener("input", () => {
     try { localStorage.setItem(CHAVE_APELIDO, apelido.value); } catch { /* sem armazenamento */ }
+    mostrarCodigo();
   });
   const nome = () => apelido.value.trim().replace(/\s+/g, " ");
+  function mostrarCodigo() {
+    codigo.textContent = nome() ? montarMensagem(nome(), casas, config) : "Escreva seu apelido para liberar o código.";
+    codigo.classList.toggle("fraco", !nome());
+  }
   function semNome() {
     if (nome()) return false;
-    avisar("Escreva seu apelido do Discord antes: ele vai na imagem.");
+    avisar("Escreva seu apelido do Discord antes: ele vai na imagem e no código.");
     apelido.focus();
     return true;
   }
@@ -90,6 +95,7 @@ export function montar(dados) {
     codigo,
     el("div", { class: "acoes" },
       el("button", { type: "button", class: "botao forte", onclick: async () => {
+        if (semNome()) return;
         try {
           await navigator.clipboard.writeText(codigo.textContent);
           avisar("Código copiado.");
@@ -244,7 +250,7 @@ export function montar(dados) {
       ? ["Pontuação máxima: ", el("b", {}, String(pontosMaximos(atuais, itens, config))), ` (${dosItens} dos itens + ${bonusMaximo(config)} de bônus)`]
       : ["Itens escolhidos: ", el("b", {}, plural(dosItens, "ponto", "pontos")), ` (cheia, +${bonusMaximo(config)} de bônus)`]));
     if (valida) {
-      codigo.textContent = gerarCodigo(casas, config);
+      mostrarCodigo();
     }
     for (const { item, motivo, botao } of linhas) {
       const dentro = casas.includes(item.id);

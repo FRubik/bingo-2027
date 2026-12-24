@@ -2262,5 +2262,109 @@
     "1": "aberto"
    }
   }
+ ],
+ "mensagem": [
+  {
+   "nome": "mensagem do site",
+   "texto": "João Veloz | BINGO27.3-13-25-31-37-50-63-66-8.08",
+   "apelido": "João Veloz",
+   "itens": [
+    3,
+    13,
+    25,
+    31,
+    37,
+    50,
+    63,
+    66,
+    8
+   ],
+   "do_site": true
+  },
+  {
+   "nome": "apelido com barra, hífen e número",
+   "texto": "a|b - 27 | BINGO27.3-13-25-31-37-50-63-66-8.08",
+   "apelido": "a|b - 27",
+   "itens": [
+    3,
+    13,
+    25,
+    31,
+    37,
+    50,
+    63,
+    66,
+    8
+   ],
+   "do_site": true
+  },
+  {
+   "nome": "minúsculas, espaços e texto depois",
+   "texto": "  João  Veloz |bingo27.3-13-25-31-37-50-63-66-8.08  boa sorte!",
+   "apelido": "João Veloz",
+   "itens": [
+    3,
+    13,
+    25,
+    31,
+    37,
+    50,
+    63,
+    66,
+    8
+   ],
+   "do_site": false
+  },
+  {
+   "nome": "sem o separador",
+   "texto": "João VelozBINGO27.3-13-25-31-37-50-63-66-8.08",
+   "apelido": "João Veloz",
+   "itens": [
+    3,
+    13,
+    25,
+    31,
+    37,
+    50,
+    63,
+    66,
+    8
+   ],
+   "do_site": false
+  },
+  {
+   "nome": "quebra de linha: vale a linha do código",
+   "texto": "Minha cartela:\nJoão Veloz | BINGO27.3-13-25-31-37-50-63-66-8.08",
+   "apelido": "João Veloz",
+   "itens": [
+    3,
+    13,
+    25,
+    31,
+    37,
+    50,
+    63,
+    66,
+    8
+   ],
+   "do_site": false
+  },
+  {
+   "nome": "só o código",
+   "texto": "BINGO27.3-13-25-31-37-50-63-66-8.08",
+   "apelido": "",
+   "itens": [
+    3,
+    13,
+    25,
+    31,
+    37,
+    50,
+    63,
+    66,
+    8
+   ],
+   "do_site": false
+  }
  ]
 }

@@ -13,6 +13,7 @@ try {
   await pagina.goto("http://127.0.0.1:8139/#/montar", { waitUntil: "networkidle0" });
   await pagina.type(".colar input", "BINGO27.3-13-25-31-37-50-63-66-8.08");
   await pagina.keyboard.press("Enter");
+  await pagina.type("#apelido", "Fulano");
   await pagina.evaluate(() => { scrollTo(0, 0); document.getElementById("aviso").textContent = ""; document.activeElement.blur(); });
   await pagina.screenshot({ path: `${raiz}assets/prints/montar.png` });
 } finally {
