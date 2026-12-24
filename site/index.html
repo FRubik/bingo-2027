@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Monte sua cartela do Bingo do Automobilismo 2027, do Conversa de Box.">
+  <meta name="theme-color" content="#0b0e0c">
+  <title>Bingo do Automobilismo 2027</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'%3E%3Crect width='9' height='9' fill='%230b0e0c'/%3E%3Cpath d='M1 1h2v2H1zM6 1h2v2H6zM3.5 3.5h2v2h-2zM1 6h2v2H1zM6 6h2v2H6z' fill='%232cff05'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script>
+    // Se um módulo não carregar (ex.: arquivo antigo no cache), não ficar preso em "Carregando…".
+    addEventListener("error", function () {
+      var p = document.getElementById("carregando");
+      if (p) p.textContent = "O site foi atualizado e o navegador guardou uma parte antiga. Recarregue com Ctrl+Shift+R ou, no celular, feche a aba e abra de novo em alguns minutos.";
+    }, true);
+  </script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="#/montar"><img src="img/logo.png" alt="" width="640" height="220">Bingo do Automobilismo <b>2027</b></a>
+    <nav aria-label="Principal">
+      <a href="#/montar">Montar</a>
+      <a href="#/cartelas">Cartelas</a>
+      <a href="#/ranking">Ranking</a>
+      <a href="#/itens">Itens</a>
+      <a href="#/regras">Regras</a>
+    </nav>
+  </header>
+  <main id="tela" tabindex="-1"><p id="carregando">Carregando…</p></main>
+  <footer id="rodape"></footer>
+  <div id="aviso" role="status" aria-live="polite"></div>
+  <noscript>Este site precisa de JavaScript.</noscript>
+</body>
+</html>
