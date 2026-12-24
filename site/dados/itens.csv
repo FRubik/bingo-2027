@@ -27,7 +27,7 @@ id;categoria;nivel;texto
 26;NASCAR;dificil;Vencedor da Daytona 500 é campeão
 27;NASCAR;dificil;Vencedor desclassificado na inspeção
 28;Endurance;facil;Ferrari vence uma etapa do WEC
-29;Endurance;facil;Hypercar abandona Le Mans nas primeiras 6 h
+29;Endurance;facil;Hypercar abandona Le Mans
 30;Endurance;facil;Nasr no pódio geral da IMSA
 31;Endurance;medio;Ford ou McLaren no pódio geral do WEC
 32;Endurance;medio;Top 2 de Le Mans separado por menos de 30 s
@@ -35,7 +35,7 @@ id;categoria;nivel;texto
 34;Endurance;dificil;Ford ou McLaren vence Le Mans
 35;Endurance;dificil;Genesis ou Aston Martin vence no WEC
 36;Endurance;dificil;Pietro Fittipaldi vence no geral da IMSA
-37;MotoGP;facil;O líder cai
+37;MotoGP;facil;Vitória de quem largou fora da 1ª fila
 38;MotoGP;facil;Moreira no top 5
 39;MotoGP;facil;Pódio com 3 marcas diferentes
 40;MotoGP;medio;Moreira no pódio
@@ -63,7 +63,7 @@ id;categoria;nivel;texto
 62;F2/F3;dificil;Clerot ou Gomez vence uma corrida da F3
 63;F2/F3;dificil;Campeão da F2 confirmado como titular da F1 em 2028
 64;Stock Car;facil;Título decidido na última etapa
-65;Stock Car;facil;Safety car na primeira volta
+65;Stock Car;facil;Vitória de quem largou em 5º ou pior
 66;Stock Car;facil;8 vencedores diferentes no ano
 67;Stock Car;medio;Alguém vence pela 1ª vez na carreira
 68;Stock Car;medio;Mesmo piloto vence 2 corridas seguidas
