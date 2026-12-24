@@ -66,3 +66,7 @@ uv run --project ferramentas bingo ranking
 uv run --project ferramentas python -m unittest discover -s testes
 node --test testes/motor.test.mjs   # ou: deno test --allow-read testes/motor.test.mjs
 ```
+
+## Licença
+
+Código sob a licença [MIT](LICENSE). O nome e o logo do Conversa de Box não fazem parte da licença.
