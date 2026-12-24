@@ -167,6 +167,7 @@ def ler_apelido(texto, config):
 
 
 def pontuar(cartela, itens, eventos, config):
+    """Pontos de uma cartela sozinha. O bônus da primeira cheia depende das outras e entra no ranking."""
     valor = config["pontos"]
     nivel = {i["id"]: i["nivel"] for i in itens}
     aconteceram = ocorrencias(eventos, config)
@@ -186,6 +187,7 @@ def pontuar(cartela, itens, eventos, config):
         "linhas": linhas,
         "cheia": cheia,
         "dificeis": niveis.count("dificil"),
+        "completou_em": max(_data(m["ocorreu_em"]) for m in marcas) if cheia else None,
         "primeira_linha": min(
             (max(_data(marcas[p]["ocorreu_em"]) for p in li) for li in linhas), default=None
         ),
@@ -205,7 +207,14 @@ def _chave(r):
 
 
 def ranking(cartelas, itens, eventos, config):
-    lista = sorted(({"cartela": c, **pontuar(c, itens, eventos, config)} for c in cartelas), key=_chave)
+    lista = [{"cartela": c, **pontuar(c, itens, eventos, config)} for c in cartelas]
+    # Bingo: quem completa a cartela antes de todos ganha um bônus. No mesmo momento, todos ganham.
+    primeira = min((r["completou_em"] for r in lista if r["cheia"]), default=None)
+    for r in lista:
+        r["primeira_cheia"] = r["cheia"] and r["completou_em"] == primeira
+        if r["primeira_cheia"]:
+            r["pontos"] += config["pontos"]["primeira_cheia"]
+    lista.sort(key=_chave)
     for i, r in enumerate(lista):
         empatou = i > 0 and _chave(lista[i - 1]) == _chave(r)
         r["posicao"] = lista[i - 1]["posicao"] if empatou else i + 1

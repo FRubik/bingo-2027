@@ -22,7 +22,9 @@ export function regras({ config, itens }) {
     el("table", { style: "max-width:420px" }, el("tbody", {}, [
       ["Item fácil", p.facil], ["Item médio", p.medio], ["Item difícil", p.dificil],
       ["Linha, coluna ou diagonal completa", `+${p.linha}`], ["Cartela cheia", `+${p.cartela_cheia}`],
+      ["Primeira cartela a ficar cheia", `+${p.primeira_cheia} extras`],
     ].map(([t, n]) => el("tr", {}, el("td", {}, t), el("td", { class: "num" }, String(n)))))),
+    el("p", { class: "fraco", style: "margin-top:10px" }, "Os bônus se somam. Se duas pessoas completarem com o mesmo acontecimento, as duas ganham o bônus de primeira."),
     el("h2", {}, "Desempate"),
     el("ol", {}, ["Quem completou a primeira linha antes.", "Mais itens difíceis marcados.", "Mais itens marcados.", "Quem enviou a cartela antes."]
       .map((t) => el("li", {}, t))),

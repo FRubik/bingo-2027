@@ -19,7 +19,8 @@
     "medio": 2,
     "dificil": 5,
     "linha": 3,
-    "cartela_cheia": 10
+    "cartela_cheia": 10,
+    "primeira_cheia": 10
   },
   "sorteio": {
     "facil": 3,

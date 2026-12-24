@@ -136,7 +136,7 @@ export function montar(dados) {
   const requisitos = el("details", { class: "requisitos", open: true },
     el("summary", {}, "Lembrete das regras"),
     el("ul", {}, regras.map((r) => r.li)),
-    el("p", {}, `Fácil vale ${valor.facil}, médio ${valor.medio} e difícil ${valor.dificil}. Cada linha, coluna ou diagonal completa soma ${valor.linha}, e a cartela cheia, ${valor.cartela_cheia}. O máximo possível é ${recorde(config)}, só com difíceis.`));
+    el("p", {}, `Fácil vale ${valor.facil}, médio ${valor.medio} e difícil ${valor.dificil}. Cada linha, coluna ou diagonal completa soma ${valor.linha}, e a cartela cheia, ${valor.cartela_cheia}. A primeira pessoa a completar ganha mais ${valor.primeira_cheia}. O máximo possível é ${recorde(config)}, só com difíceis.`));
 
   // --- lista ---
   const busca = el("input", { type: "search", class: "busca", placeholder: "Buscar item", "aria-label": "Buscar item", oninput: filtrar });

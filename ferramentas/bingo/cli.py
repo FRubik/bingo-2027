@@ -171,7 +171,8 @@ def adicionar(d, mensagem, enviada_em, apelido=""):
 
 
 def _pontos(d):
-    return {c["id"]: motor.pontuar(c, d.itens, d.eventos, d.config)["pontos"] for c in d.cartelas}
+    lista = motor.ranking(d.cartelas, d.itens, d.eventos, d.config)
+    return {r["cartela"]["id"]: r["pontos"] for r in lista}
 
 
 def marcar(d, item, status, ocorreu_em="", link="", nota="", corrige=None):
@@ -270,7 +271,8 @@ def cmd_marcar(d, args):
 def cmd_ranking(d, args):
     for r in motor.ranking(d.cartelas, d.itens, d.eventos, d.config):
         resumo = f"{r['pontos']:>3} pts  {r['marcados']} itens  {len(r['linhas'])} linhas"
-        print(f"{r['posicao']:>3}º  {resumo}  {r['cartela']['apelido']}")
+        bingo = "  BINGO! Primeira cartela cheia" if r["primeira_cheia"] else ""
+        print(f"{r['posicao']:>3}º  {resumo}  {r['cartela']['apelido']}{bingo}")
     if not d.cartelas:
         print("Ainda não tem cartela aprovada.")
 

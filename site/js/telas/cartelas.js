@@ -12,6 +12,7 @@ export function galeria({ config, itens, cartelas, eventos }) {
     no: el("a", { class: "mini", href: `#/cartela/${encodeURIComponent(r.cartela.id)}` },
       el("div", { class: "grade", "aria-hidden": "true" }, r.marcas.map((m) => el("i", { class: m ? "on" : null }))),
       el("strong", {}, r.cartela.apelido),
+      r.primeiraCheia && el("span", { class: "bingo" }, "BINGO!"),
       el("span", { class: "fraco" }, plural(r.pontos, "ponto", "pontos"))),
   }));
   const busca = el("input", { type: "search", placeholder: "Buscar por apelido", "aria-label": "Buscar por apelido", oninput: () => {
@@ -42,6 +43,7 @@ export function individual({ config, itens, porId, cartelas, eventos }, parametr
   });
   return [voltar,
     el("h1", {}, r.cartela.apelido),
+    r.primeiraCheia && el("p", { class: "bingo" }, "BINGO! Primeira cartela completa"),
     el("p", {}, `${plural(r.pontos, "ponto", "pontos")}, ${r.posicao}º lugar. Enviada em ${dataCurta(r.cartela.enviada_em, config.fuso)}.`),
     el("div", { class: "cartela" }, el("div", { class: "grade" }, casas),
       el("h2", {}, "De onde vêm os pontos"),
@@ -49,5 +51,7 @@ export function individual({ config, itens, porId, cartelas, eventos }, parametr
         [plural(r.marcados, "item marcado", "itens marcados"), r.pontosItens],
         [plural(r.linhas.length, "linha completa", "linhas completas"), r.pontosLinhas],
         [`Cartela cheia: ${r.cheia ? "sim" : "não"}`, r.pontosCheia],
-      ].map(([t, n]) => el("tr", {}, el("td", {}, t), el("td", { class: "num" }, String(n))))))) ];
+        r.primeiraCheia && ["Primeira a completar", r.pontosPrimeira],
+      ].filter(Boolean).map(([t, n]) => el("tr", {}, el("td", {}, t), el("td", { class: "num" }, String(n))))))),
+  ].filter(Boolean);
 }
