@@ -123,7 +123,7 @@ def _link_ok(link):
     return bool(re.fullmatch(r"https?://\S+", link or ""))
 
 
-def adicionar(d, mensagem, enviada_em, apelido=""):
+def adicionar(d, mensagem, enviada_em="", apelido=""):
     """A mensagem é “Apelido | BINGO27...”. O `apelido` só serve para trocar o que veio nela."""
     apelido = " ".join(apelido.split()) or motor.ler_apelido(mensagem, d.config)
     erros = []
@@ -136,9 +136,9 @@ def adicionar(d, mensagem, enviada_em, apelido=""):
         erros.append(f"Já existe uma cartela de “{id_}”. É uma por pessoa, e depois de aprovada não troca.")
     enviada = None
     try:
-        enviada = d.data(enviada_em)
+        enviada = d.data(enviada_em) if enviada_em.strip() else d.agora()
         if enviada > d.agora():
-            erros.append("A hora do envio está no futuro.")
+            erros.append(f"A hora do envio está no futuro: {enviada:%d/%m/%Y %H:%M}. Confira o ano.")
     except Recusado as e:
         erros += e.motivos
     ids = motor.ler_codigo(mensagem, d.config)
@@ -246,6 +246,8 @@ def cmd_adicionar(d, args):
     print(f"Cartela de {c['apelido']} adicionada, enviada em {d.mostrar(c['enviada_em'])}:")
     for item in c["itens"]:
         print(f"- {d.nome(item)}")
+    if not args.enviada_em.strip():
+        print("\nSem a hora do envio, valeu a do cadastro.")
 
 
 def cmd_marcar(d, args):
@@ -289,7 +291,7 @@ def main(argv=None):
     s = sub.add_parser("adicionar", help="adiciona uma cartela")
     s.add_argument("--mensagem", required=True, help="a mensagem do Discord: Apelido | BINGO27...")
     s.add_argument("--apelido", default="", help="só se a mensagem vier sem o apelido ou com ele errado")
-    s.add_argument("--enviada-em", required=True, help="hora da mensagem no Discord: 10/02/2027 20:15")
+    s.add_argument("--enviada-em", default="", help="hora da mensagem: 10/02/2027 20:15. Vazio: agora")
     s.set_defaults(funcao=cmd_adicionar)
 
     s = sub.add_parser("marcar", help="registra o que aconteceu com um item")

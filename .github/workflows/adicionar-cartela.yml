@@ -8,8 +8,8 @@ on:
         required: true
         type: string
       enviada_em:
-        description: "Hora da mensagem no Discord, em Brasília (28/12/2026 20:15)"
-        required: true
+        description: "Vazio = agora. Só preencha se a mensagem é antiga (28/12/2026 20:15)"
+        required: false
         type: string
       apelido:
         description: "Só se a mensagem vier sem o apelido ou com ele errado"

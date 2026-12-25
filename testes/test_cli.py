@@ -60,6 +60,18 @@ class TestCli(unittest.TestCase):
         self.assertEqual(cartela["enviada_em"], "2026-12-28T20:15:00-03:00")
         self.assertEqual(self.rodar("validar")[0], 0)
 
+    def test_adicionar_sem_a_hora_usa_a_do_cadastro(self):
+        codigo, saida = self.rodar("adicionar", "--mensagem", f"Ana | {CODIGO}")
+        self.assertEqual(codigo, 0, saida)
+        self.assertIn("valeu a do cadastro", saida)
+        self.assertEqual(self.ler("cartelas.json")[0]["enviada_em"], "2027-06-01T12:00:00-03:00")
+        self.assertEqual(self.rodar("validar")[0], 0)
+
+    def test_adicionar_com_o_ano_errado_mostra_a_data(self):
+        codigo, saida = self.adicionar(em="20/12/2926 18:38")
+        self.assertEqual(codigo, 1)
+        self.assertIn("20/12/2926 18:38", saida)
+
     def test_adicionar_mostra_todos_os_problemas(self):
         self.adicionar()
         codigo, saida = self.adicionar(apelido="joao veloz", codigo="BINGO27.1", em="ontem")
