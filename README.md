@@ -14,11 +14,17 @@ Bingo do servidor **[Conversa de Box](https://discord.gg/rz4khgAtyw)**, de autom
 
 As inscrições vão até 31/08/2027. O jogo conta o que acontecer a partir de 16/01/2027, e cada cartela só pontua com o que acontecer depois do envio dela.
 
+Nos fins de semana de corrida, o canal fica fechado para cartelas novas, para ninguém escolher itens com a corrida já em andamento. Se estiver fechado, guarde o código e espere reabrir.
+
 ## Para a staff
 
 Tudo é feito na aba [Actions](https://github.com/FRubik/bingo-2027/actions), pelo celular ou computador. É preciso ter conta no GitHub com permissão de escrita neste repositório. No celular, use o navegador.
 
 Faça **um pedido de cada vez** e espere terminar: com três ou mais ao mesmo tempo, o GitHub pode cancelar um deles.
+
+### Fechar o canal nos fins de semana de corrida
+
+Feche o `#bingo-2027` para posts novos antes das corridas. Depois delas, marque os resultados no site e só então reabra. O site não sabe se o canal está fechado: quem controla é a staff, no Discord.
 
 ### Adicionar uma cartela
 

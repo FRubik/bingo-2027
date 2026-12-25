@@ -91,6 +91,7 @@ export function montar(dados) {
   const pronta = el("section", { class: "pronta", "aria-label": "Cartela pronta" },
     el("h1", {}, "Cartela pronta"),
     el("p", {}, `Escreva seu apelido, baixe a imagem, copie o código e poste os dois no #bingo-${config.edicao}.`),
+    el("p", { class: "fraco" }, "Nos fins de semana de corrida, o canal fica fechado. Se não conseguir postar, guarde o código e espere reabrir."),
     el("label", { for: "apelido" }, "Seu apelido no Discord"), apelido,
     codigo,
     el("div", { class: "acoes" },

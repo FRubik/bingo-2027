@@ -17,6 +17,7 @@ export function regras({ config, itens }) {
     lista(
       `O jogo vale de ${data(config.inicio)} a ${data(config.fim)}. O que acontecer antes não conta.`,
       `Dá para enviar cartela até ${data(config.inscricoes_ate)}, inclusive antes de o jogo começar.`,
+      `Nos fins de semana de corrida, o canal #bingo-${config.edicao} fica fechado para cartelas novas, para ninguém escolher itens com a corrida já em andamento. Depois ele reabre.`,
       "Um item só pontua se acontecer depois do envio da sua cartela. Vale a hora da mensagem no Discord, não a da aprovação."),
     el("h2", {}, "Pontos"),
     el("table", { style: "max-width:420px" }, el("tbody", {}, [
