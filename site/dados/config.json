@@ -4,6 +4,10 @@
   "inicio": "2027-01-16T00:00:00-03:00",
   "fim": "2027-12-31T23:59:59-03:00",
   "inscricoes_ate": "2027-08-31T23:59:59-03:00",
+  "canal_fechado": {
+    "desde": "2027-01-15T00:00:00-03:00",
+    "periodo": "de sexta, 00:00, a segunda, 12:00"
+  },
   "limites": {
     "itens": 9,
     "max_por_nivel": {
