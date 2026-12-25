@@ -56,17 +56,18 @@ def _chamar(metodo, url, corpo=None, cabecalhos=None):
                 conteudo = resposta.read()
             return json.loads(conteudo) if conteudo else None
         except urllib.error.HTTPError as e:
-            if e.code == 429:
+            with e:  # fecha a resposta
+                codigo, espera = e.code, _espera(e) if e.code == 429 else 0
+            if codigo == 429:
                 esperas += 1
-                espera = _espera(e)
                 if esperas < TENTATIVAS_FILA and espera <= ESPERA_MAXIMA:
                     time.sleep(espera)
                     continue
                 raise Recusado(
                     "O Discord pediu para esperar demais. Tente de novo em alguns minutos."
                 ) from None
-            if e.code < 500:
-                raise Recusado(CAUSAS.get(e.code, f"O Discord recusou o pedido (erro {e.code}).")) from None
+            if codigo < 500:
+                raise Recusado(CAUSAS.get(codigo, f"O Discord recusou o pedido (erro {codigo}).")) from None
         except (OSError, HTTPException, ValueError):
             pass  # rede, tempo esgotado ou resposta cortada: tenta de novo
         falhas += 1
