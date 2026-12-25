@@ -91,7 +91,7 @@ export function montar(dados) {
   const pronta = el("section", { class: "pronta", "aria-label": "Cartela pronta" },
     el("h1", {}, "Cartela pronta"),
     el("p", {}, `Escreva seu apelido, copie o código e poste só ele no #bingo-${config.edicao}. A imagem é para você guardar: não precisa postar.`),
-    el("p", { class: "fraco" }, `A partir de ${dataCurta(config.canal_fechado.desde, config.fuso)}, o canal fecha todo fim de semana, ${config.canal_fechado.periodo} (Brasília). Se estiver fechado, guarde o código e espere reabrir.`),
+    el("p", { class: "fraco" }, `A partir de ${dataCurta(config.canal_fechado.desde, config.fuso)}, o canal fecha todo fim de semana, ${config.canal_fechado.periodo} (Brasília). Se estiver fechado, espere reabrir e abra o site de novo antes de postar: algum item pode ter acontecido no fim de semana, e aí o código não vale mais.`),
     el("label", { for: "apelido" }, "Seu apelido no Discord"), apelido,
     codigo,
     el("div", { class: "acoes" },
