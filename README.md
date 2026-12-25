@@ -9,8 +9,8 @@ Bingo do servidor **[Conversa de Box](https://discord.gg/rz4khgAtyw)**, de autom
 ## Para jogar
 
 1. Monte a cartela no site e escreva seu apelido do Discord.
-2. Baixe a imagem e copie o código.
-3. Poste os dois no `#bingo-2027`.
+2. Copie o código e poste no `#bingo-2027`.
+3. Se quiser, baixe a imagem para guardar. Não precisa postar.
 
 As inscrições vão até 31/08/2027. O jogo conta o que acontecer a partir de 16/01/2027, e cada cartela só pontua com o que acontecer depois do envio dela.
 
