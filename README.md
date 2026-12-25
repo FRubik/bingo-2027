@@ -9,16 +9,22 @@ Bingo do servidor **[Conversa de Box](https://discord.gg/rz4khgAtyw)**, de autom
 ## Para jogar
 
 1. Monte a cartela no site e escreva seu apelido do Discord.
-2. Baixe a imagem e copie o código.
-3. Poste os dois no `#bingo-2027`.
+2. Copie o código e poste no `#bingo-2027`.
+3. Se quiser, baixe a imagem para guardar. Não precisa postar.
 
 As inscrições vão até 31/08/2027. O jogo conta o que acontecer a partir de 16/01/2027, e cada cartela só pontua com o que acontecer depois do envio dela.
+
+A partir de 15/01/2027, o canal fecha todo fim de semana, de sexta, 00:00, a segunda, 12:00 (horário de Brasília), para ninguém escolher itens com a corrida já em andamento. Se estiver fechado, espere reabrir e abra o site de novo antes de postar: algum item pode ter acontecido no fim de semana, e aí o código não vale mais.
 
 ## Para a staff
 
 Tudo é feito na aba [Actions](https://github.com/FRubik/bingo-2027/actions), pelo celular ou computador. É preciso ter conta no GitHub com permissão de escrita neste repositório. No celular, use o navegador.
 
 Faça **um pedido de cada vez** e espere terminar: com três ou mais ao mesmo tempo, o GitHub pode cancelar um deles.
+
+### Fechar o canal nos fins de semana
+
+A partir de 15/01/2027, feche o `#bingo-2027` para posts novos na sexta, 00:00, e reabra na segunda, 12:00. Marque os resultados do fim de semana na segunda de manhã, antes de reabrir: é assim que o site avisa quem estava com um item que já aconteceu. O site não sabe se o canal está fechado: quem controla é a staff, no Discord.
 
 ### Adicionar uma cartela
 

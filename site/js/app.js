@@ -31,7 +31,7 @@ try {
   document.getElementById("rodape").replaceChildren(el("div", { class: "servidor" },
     el("img", { class: "logo", src: "img/logo.png", alt: "" }),
     el("div", {}, el("strong", {}, servidor.nome),
-      el("p", {}, "Automobilismo e sim racing no Discord. É lá que o bingo acontece: entre e poste sua cartela."),
+      el("p", {}, "Automobilismo e sim racing no Discord. É lá que o bingo acontece: entre e poste o código da sua cartela."),
       linkSeguro(servidor.convite, "Entrar no servidor")),
     el("img", { class: "qr", src: "img/convite-qr.png", alt: `QR code do convite ${servidor.convite}` })));
   navegar(true);
