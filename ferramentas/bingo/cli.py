@@ -1,4 +1,4 @@
-"""Linha de comando da staff: validar, adicionar, marcar e ranking."""
+"""Linha de comando da staff: validar, adicionar, marcar, ranking e canal."""
 
 import argparse
 import json
@@ -10,18 +10,11 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from bingo import motor
+from bingo import canal, motor
+from bingo.erros import Recusado
 
 PADRAO = Path(__file__).resolve().parents[2] / "site" / "dados"
 STATUS = ["aberto", "suspenso", "aconteceu", "impossivel"]
-
-
-class Recusado(Exception):
-    """O pedido não pode ser atendido. Leva todos os motivos de uma vez."""
-
-    def __init__(self, *motivos):
-        super().__init__("\n".join(motivos))
-        self.motivos = motivos
 
 
 class Dados:
@@ -277,6 +270,10 @@ def cmd_ranking(d, args):
         print("Ainda não tem cartela aprovada.")
 
 
+def cmd_canal(d, args):
+    print("\n\n".join(canal.executar(d, args.acao, args.simular, args.forcar)))
+
+
 def _numero(texto):
     return int(texto) if texto.strip() else None
 
@@ -306,6 +303,12 @@ def main(argv=None):
 
     s = sub.add_parser("ranking", help="mostra o ranking")
     s.set_defaults(funcao=cmd_ranking)
+
+    s = sub.add_parser("canal", help="fecha ou abre o canal das cartelas no Discord")
+    s.add_argument("acao", choices=["status", "fechar", "abrir"])
+    s.add_argument("--simular", action="store_true", help="mostra o que mudaria, sem mudar")
+    s.add_argument("--forcar", action="store_true", help="abre mesmo no fim de semana")
+    s.set_defaults(funcao=cmd_canal)
 
     args = p.parse_args(argv)
     try:

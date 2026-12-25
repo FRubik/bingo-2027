@@ -1,0 +1,61 @@
+name: Canal do bingo
+
+on:
+  workflow_dispatch:
+    inputs:
+      acao:
+        description: "O que fazer"
+        required: true
+        default: status
+        type: choice
+        options: [status, fechar, abrir]
+      forcar:
+        description: "Abrir mesmo no fim de semana"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  canal:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: canal
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: astral-sh/setup-uv@v6
+      - name: Falar com o Discord
+        shell: bash
+        # Os campos chegam por variável de ambiente, nunca dentro do script.
+        env:
+          ACAO: ${{ inputs.acao }}
+          FORCAR: ${{ inputs.forcar }}
+          DISCORD_TOKEN_CANAL: ${{ secrets.DISCORD_TOKEN_CANAL }}
+          DISCORD_CANAL_BINGO: ${{ secrets.DISCORD_CANAL_BINGO }}
+          DISCORD_CARGO_MEMBROS: ${{ secrets.DISCORD_CARGO_MEMBROS }}
+          DISCORD_WEBHOOK_STAFF: ${{ secrets.DISCORD_WEBHOOK_STAFF }}
+        run: |
+          opcoes=()
+          if [ "$FORCAR" = true ]; then opcoes+=(--forcar); fi
+          uv run --locked --project ferramentas bingo canal "$ACAO" "${opcoes[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+      # Fora da ferramenta, para avisar mesmo se ela nem chegar a rodar.
+      - name: Avisar a staff da falha
+        if: failure() && inputs.acao != 'status'
+        shell: bash
+        env:
+          ACAO: ${{ inputs.acao }}
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_STAFF }}
+          LINK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$WEBHOOK" ]; then exit 0; fi
+          jq -n --arg texto "⚠️ Não consegui $ACAO o #bingo-2027. $LINK" \
+            '{content: $texto, allowed_mentions: {parse: []}}' |
+            curl -sf --max-time 15 --retry 2 -o /dev/null -H "Content-Type: application/json" -d @- "$WEBHOOK" ||
+            echo "O aviso para a staff não foi enviado."

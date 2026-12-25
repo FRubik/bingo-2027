@@ -14,7 +14,7 @@ Bingo do servidor **[Conversa de Box](https://discord.gg/rz4khgAtyw)**, de autom
 
 As inscrições vão até 31/08/2027. O jogo conta o que acontecer a partir de 16/01/2027, e cada cartela só pontua com o que acontecer depois do envio dela.
 
-A partir de 15/01/2027, o canal fecha todo fim de semana, de sexta, 00:00, a segunda, 12:00 (horário de Brasília), para ninguém escolher itens com a corrida já em andamento. Se estiver fechado, espere reabrir e abra o site de novo antes de postar: algum item pode ter acontecido no fim de semana, e aí o código não vale mais.
+A partir de 15/01/2027, o canal fecha nos fins de semana de corrida, de sexta, 00:00, a segunda, 12:00 (horário de Brasília), para ninguém escolher itens com a corrida já em andamento. Se estiver fechado, espere reabrir e abra o site de novo antes de postar: algum item pode ter acontecido no fim de semana, e aí o código não vale mais.
 
 ## Para a staff
 
@@ -22,9 +22,33 @@ Tudo é feito na aba [Actions](https://github.com/FRubik/bingo-2027/actions), pe
 
 Faça **um pedido de cada vez** e espere terminar: com três ou mais ao mesmo tempo, o GitHub pode cancelar um deles.
 
-### Fechar o canal nos fins de semana
+### Fechar e abrir o canal
 
-A partir de 15/01/2027, feche o `#bingo-2027` para posts novos na sexta, 00:00, e reabra na segunda, 12:00. Marque os resultados do fim de semana na segunda de manhã, antes de reabrir: é assim que o site avisa quem estava com um item que já aconteceu. O site não sabe se o canal está fechado: quem controla é a staff, no Discord.
+Nos fins de semana de corrida, o `#bingo-2027` fecha na sexta, 00:00, e reabre na segunda, 12:00. Marque os resultados **antes** de reabrir: é assim que o site avisa quem estava com um item que já aconteceu.
+
+1. Em **Actions**, abra **Canal do bingo** e toque em **Run workflow**.
+2. Escolha `fechar` ou `abrir`. O `status` só mostra como o canal está.
+3. Se ficar vermelho, o canal pode não ter mudado: abra a execução e veja o motivo.
+
+De sexta a domingo, `abrir` só funciona com a opção de forçar marcada. Depois do fim das inscrições, não abre mais.
+
+Se a ação não funcionar, mude à mão: nas permissões do canal, negue **Enviar mensagens** ao cargo dos membros para fechar, e permita para abrir.
+
+<details>
+<summary>Configuração, feita uma vez</summary>
+
+Em **Settings › Secrets and variables › Actions**, crie estes secrets:
+
+| Secret | Conteúdo |
+|---|---|
+| `DISCORD_TOKEN_CANAL` | Token de um bot só para isto |
+| `DISCORD_CANAL_BINGO` | ID do canal |
+| `DISCORD_CARGO_MEMBROS` | ID do cargo que todos os membros têm |
+| `DISCORD_WEBHOOK_STAFF` | Opcional: webhook do canal que recebe os avisos |
+
+O bot só precisa de **Ver canal** e **Gerenciar permissões**, dadas dentro do canal. O cargo da staff precisa de **Enviar mensagens** permitido no canal, para continuar escrevendo quando ele fecha.
+
+</details>
 
 ### Adicionar uma cartela
 
