@@ -54,7 +54,9 @@ O bot só precisa de **Ver canal** e **Gerenciar permissões**, dadas dentro do 
 
 1. Copie a mensagem do Discord, que vem assim: `Fulano | BINGO27.3-13-…08`. Confira se o apelido é o de quem postou.
 2. Em **Actions**, abra **Adicionar cartela** e toque em **Run workflow**.
-3. Cole a mensagem inteira e preencha a hora em que ela foi postada, como `28/12/2026 20:15`. O apelido é separado sozinho; o campo dele só serve para corrigir.
+3. Cole a mensagem inteira. O apelido é separado sozinho; o campo dele só serve para corrigir.
+   - **Mensagem recente:** deixe a hora vazia. Vale a hora do cadastro.
+   - **Se já houve corrida depois da mensagem:** preencha a hora em que ela foi postada, como `28/12/2026 20:15`. Sem isso, a pessoa perde o que aconteceu entre a mensagem e o cadastro.
 4. Se ficar verde, a cartela aparece no site em cerca de um minuto. Se ficar vermelho, abra a execução: o resumo diz o que está errado.
 
 ### Marcar um item
