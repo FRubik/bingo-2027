@@ -1,4 +1,5 @@
 import { gerarCodigo, NOMES_NIVEL } from "./motor.js";
+import { avisar, el, semAcento } from "./util.js";
 
 const LADO = 1080;
 const ALTURA = 1240;
@@ -111,4 +112,13 @@ export async function gerarImagem(ids, apelido, { porId, config }) {
     ctx.drawImage(qr, LADO - 40 - 138, 1074, 130, 130);
   }
   return new Promise((ok, falha) => tela.toBlob((b) => (b ? ok(b) : falha(new Error("sem imagem"))), "image/png"));
+}
+
+export async function baixarImagem(ids, apelido, dados) {
+  try {
+    const url = URL.createObjectURL(await gerarImagem(ids, apelido, dados));
+    const nome = semAcento(apelido).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    el("a", { href: url, download: `${["bingo", dados.config.edicao, nome].filter(Boolean).join("-")}.png` }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  } catch { avisar("Não consegui gerar a imagem. Recarregue a página e tente de novo."); }
 }

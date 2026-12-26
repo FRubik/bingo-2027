@@ -1,4 +1,4 @@
-import { gerarImagem } from "../imagem.js";
+import { baixarImagem, gerarImagem } from "../imagem.js";
 import {
   bonusMaximo, completar, eventoVigente, lerCodigo, montarMensagem, motivoBloqueio, pontosDosItens, pontosMaximos, recorde, validarMontagem,
 } from "../motor.js";
@@ -104,9 +104,7 @@ export function montar(dados) {
       } }, "Copiar código"),
       el("button", { type: "button", class: "botao", onclick: async () => {
         if (semNome()) return;
-        const url = URL.createObjectURL(await imagem());
-        el("a", { href: url, download: `${["bingo", config.edicao, semAcento(nome()).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")].filter(Boolean).join("-")}.png` }).click();
-        setTimeout(() => URL.revokeObjectURL(url), 10000);
+        await baixarImagem(casas, nome(), dados);
       } }, "Baixar imagem"),
       el("button", { type: "button", class: "botao", onclick: async () => {
         if (semNome()) return;
