@@ -1,3 +1,4 @@
+import { baixarImagem } from "../imagem.js";
 import { ranking, statusDoItem } from "../motor.js";
 import { dataCurta, el, linkSeguro, plural, selo, semAcento } from "../util.js";
 
@@ -23,7 +24,8 @@ export function galeria({ config, itens, cartelas, eventos }) {
   return [el("h1", {}, "Cartelas"), busca, el("div", { class: "galeria" }, cartoes.map((c) => c.no)), nada];
 }
 
-export function individual({ config, itens, porId, cartelas, eventos }, parametro) {
+export function individual(dados, parametro) {
+  const { config, itens, porId, cartelas, eventos } = dados;
   let id = parametro;
   try { id = decodeURIComponent(parametro); } catch { /* endereço torto: cai no "não encontrada" */ }
   const r = ranking(cartelas, itens, eventos, config).find((x) => x.cartela.id === id);
@@ -46,6 +48,8 @@ export function individual({ config, itens, porId, cartelas, eventos }, parametr
     r.primeiraCheia && el("p", { class: "bingo" }, "BINGO! Primeira cartela completa"),
     el("p", {}, `${plural(r.pontos, "ponto", "pontos")}, ${r.posicao}º lugar. Enviada em ${dataCurta(r.cartela.enviada_em, config.fuso)}.`),
     el("div", { class: "cartela" }, el("div", { class: "grade" }, casas),
+      el("div", { class: "acoes", style: "margin-top:12px" },
+        el("button", { type: "button", class: "botao forte", onclick: () => baixarImagem(r.cartela.itens, r.cartela.apelido, dados) }, "Baixar imagem")),
       el("h2", {}, "De onde vêm os pontos"),
       el("table", {}, el("tbody", {}, [
         [plural(r.marcados, "item marcado", "itens marcados"), r.pontosItens],
